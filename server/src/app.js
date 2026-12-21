@@ -12,6 +12,12 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
+// On Render the app runs behind a proxy: trust its X-Forwarded-For header so the rate
+// limiter sees each user's real IP instead of the proxy's IP for everyone.
+if (env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // 1. Security headers first, so they are on every response (including errors).
 app.use(helmet());
 

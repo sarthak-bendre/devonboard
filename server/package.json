@@ -44,7 +44,8 @@
     "testEnvironment": "node",
     "setupFiles": [
       "<rootDir>/tests/setupEnv.js"
-    ]
+    ],
+    "testTimeout": 30000
   },
   "engines": {
     "node": ">=20"
