@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* "prose" classes: nice default styles for rendered markdown docs. */
+@plugin '@tailwindcss/typography';
 
 /* App-wide base styles. Components use Tailwind utility classes directly. */
 @layer base {

@@ -12,6 +12,13 @@ import AppLayout from './layouts/AppLayout';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import ProjectsPage from './pages/lead/ProjectsPage';
+import ProjectLayout from './pages/lead/ProjectLayout';
+import DashboardTab from './pages/lead/DashboardTab';
+import DocsTab from './pages/lead/DocsTab';
+import DocEditorPage from './pages/lead/DocEditorPage';
+import PlansTab from './pages/lead/PlansTab';
+import PlanEditorPage from './pages/lead/PlanEditorPage';
+import SettingsTab from './pages/lead/SettingsTab';
 import MyOnboardingPage from './pages/dev/MyOnboardingPage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -29,6 +36,17 @@ export default function App() {
 
           <Route element={<RoleRoute roles={['lead']} />}>
             <Route path="/lead/projects" element={<ProjectsPage />} />
+            {/* One project: ProjectLayout loads it and shows the tabs; children are the tabs. */}
+            <Route path="/lead/projects/:projectId" element={<ProjectLayout />}>
+              <Route index element={<DashboardTab />} />
+              <Route path="docs" element={<DocsTab />} />
+              <Route path="docs/new" element={<DocEditorPage />} />
+              <Route path="docs/:docId" element={<DocEditorPage />} />
+              <Route path="plans" element={<PlansTab />} />
+              <Route path="plans/new" element={<PlanEditorPage />} />
+              <Route path="plans/:planId" element={<PlanEditorPage />} />
+              <Route path="settings" element={<SettingsTab />} />
+            </Route>
           </Route>
 
           <Route element={<RoleRoute roles={['developer']} />}>

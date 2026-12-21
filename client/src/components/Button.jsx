@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { Spinner } from './Spinner';
 
 const VARIANTS = {
@@ -14,6 +15,9 @@ const SIZES = {
   lg: 'px-5 py-2.5 text-base',
 };
 
+const classesFor = (variant, size, className) =>
+  `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+
 /** A button with variants and a loading state (disabled + spinner while loading). */
 export default function Button({
   variant = 'primary',
@@ -29,11 +33,16 @@ export default function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={classesFor(variant, size, className)}
       {...props}
     >
       {loading && <Spinner className="size-4" />}
       {children}
     </button>
   );
+}
+
+/** A router link that looks like a button (a <button> inside a <a> is invalid HTML). */
+export function ButtonLink({ variant = 'primary', size = 'md', className = '', ...props }) {
+  return <Link className={classesFor(variant, size, className)} {...props} />;
 }
