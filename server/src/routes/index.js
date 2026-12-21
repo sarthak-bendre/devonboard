@@ -3,10 +3,17 @@
 const express = require('express');
 const healthRoutes = require('./health.routes');
 const authRoutes = require('./auth.routes');
+const projectRoutes = require('./project.routes');
+const { projectDocsRouter, docsRouter } = require('./doc.routes');
 
 const router = express.Router();
 
 router.use('/health', healthRoutes);
 router.use('/auth', authRoutes);
+// More specific path first, so /projects/:id/docs requests don't pass through the
+// project router (and its authenticate) before reaching the docs router.
+router.use('/projects/:id/docs', projectDocsRouter);
+router.use('/projects', projectRoutes);
+router.use('/docs', docsRouter);
 
 module.exports = router;
