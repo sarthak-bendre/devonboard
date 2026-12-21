@@ -7,6 +7,8 @@
 const Project = require('../models/Project');
 const Doc = require('../models/Doc');
 const DocSection = require('../models/DocSection');
+const Plan = require('../models/Plan');
+const Assignment = require('../models/Assignment');
 const ApiError = require('../utils/ApiError');
 const { generateInviteCode } = require('../utils/inviteCode');
 
@@ -78,7 +80,8 @@ async function updateProject(user, projectId, data) {
 async function deleteProject(user, projectId) {
   const project = await getOwnedProject(user, projectId);
   // Remove everything that belongs to the project, so nothing is left orphaned.
-  // (Plans and assignments are added here in Phase 4.)
+  await Assignment.deleteMany({ project: project._id });
+  await Plan.deleteMany({ project: project._id });
   await DocSection.deleteMany({ project: project._id });
   await Doc.deleteMany({ project: project._id });
   await project.deleteOne();

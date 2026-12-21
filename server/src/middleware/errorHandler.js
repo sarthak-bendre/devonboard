@@ -35,6 +35,11 @@ function normalizeError(err) {
     return ApiError.badRequest('Validation failed', errors);
   }
 
+  // Two requests changed the same document at once (optimisticConcurrency).
+  if (err instanceof mongoose.Error.VersionError) {
+    return ApiError.conflict('This item was changed by another request. Refresh and try again.');
+  }
+
   // Unique index violated (e.g. email already registered).
   if (err.code === 11000) {
     const field = Object.keys(err.keyValue || {})[0] || 'Value';
