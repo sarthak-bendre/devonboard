@@ -5,17 +5,30 @@
 require('dotenv').config({ quiet: true });
 const { z } = require('zod');
 
-const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(5000),
-  MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
-  JWT_EXPIRES_IN: z.string().default('1d'),
-  CLIENT_URL: z.url().default('http://localhost:5173'),
-  // Optional: without a key, "Ask the docs" falls back to returning matching sections.
-  GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().optional(),
-});
+// An empty value in .env ("GEMINI_API_KEY=") counts as not set.
+const optionalString = z
+  .string()
+  .optional()
+  .transform((value) => value?.trim() || undefined);
+
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    PORT: z.coerce.number().int().positive().default(5000),
+    MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
+    JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+    JWT_EXPIRES_IN: z.string().default('1d'),
+    CLIENT_URL: z.url().default('http://localhost:5173'),
+    // Optional: without a key, "Ask the docs" falls back to returning matching sections.
+    GEMINI_API_KEY: optionalString,
+    GEMINI_MODEL: optionalString,
+    AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
+  })
+  // A key without a model would fail on every question, so catch it at startup.
+  .refine((env) => !env.GEMINI_API_KEY || env.GEMINI_MODEL, {
+    path: ['GEMINI_MODEL'],
+    error: 'GEMINI_MODEL is required when GEMINI_API_KEY is set (copy a model name from AI Studio)',
+  });
 
 const parsed = envSchema.safeParse(process.env);
 

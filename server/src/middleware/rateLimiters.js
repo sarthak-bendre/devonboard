@@ -15,4 +15,15 @@ const loginLimiter = rateLimit({
   handler: sendTooMany('Too many failed login attempts. Please try again in 15 minutes.'),
 });
 
-module.exports = { loginLimiter };
+// AI calls cost money/quota: 10 questions per minute per USER (not per IP), so people
+// sharing an office network do not use up each other's limit. Runs after authenticate.
+const askLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10,
+  keyGenerator: (req) => `user:${req.user._id}`,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler: sendTooMany('Too many questions. Please wait a minute and try again.'),
+});
+
+module.exports = { loginLimiter, askLimiter };

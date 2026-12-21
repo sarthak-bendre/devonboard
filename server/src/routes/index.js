@@ -7,6 +7,8 @@ const projectRoutes = require('./project.routes');
 const { projectDocsRouter, docsRouter } = require('./doc.routes');
 const { projectPlansRouter, plansRouter } = require('./plan.routes');
 const assignmentRoutes = require('./assignment.routes');
+const aiRoutes = require('./ai.routes');
+const analyticsRoutes = require('./analytics.routes');
 
 const router = express.Router();
 
@@ -16,9 +18,11 @@ router.use('/auth', authRoutes);
 // project router (and its authenticate) before reaching the docs router.
 router.use('/projects/:id/docs', projectDocsRouter);
 router.use('/projects/:id/plans', projectPlansRouter);
+router.use('/projects/:id/ask', aiRoutes);
 router.use('/projects', projectRoutes);
 router.use('/docs', docsRouter);
 router.use('/plans', plansRouter);
 router.use('/assignments', assignmentRoutes);
+router.use('/analytics', analyticsRoutes);
 
 module.exports = router;

@@ -9,6 +9,7 @@ const Doc = require('../models/Doc');
 const DocSection = require('../models/DocSection');
 const Plan = require('../models/Plan');
 const Assignment = require('../models/Assignment');
+const QaLog = require('../models/QaLog');
 const ApiError = require('../utils/ApiError');
 const { generateInviteCode } = require('../utils/inviteCode');
 
@@ -84,6 +85,7 @@ async function deleteProject(user, projectId) {
   await Plan.deleteMany({ project: project._id });
   await DocSection.deleteMany({ project: project._id });
   await Doc.deleteMany({ project: project._id });
+  await QaLog.deleteMany({ project: project._id });
   await project.deleteOne();
 }
 
