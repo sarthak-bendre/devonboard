@@ -20,3 +20,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Code0 (AI tool) local task notes
+.code0/

@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+/* App-wide base styles. Components use Tailwind utility classes directly. */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  /* Visible keyboard focus everywhere (accessibility), but not on mouse click. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500;
+  }
+}

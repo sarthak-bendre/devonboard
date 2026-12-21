@@ -208,6 +208,9 @@ async function getProjectAnalytics(projectId) {
               $expr: { $eq: ['$planData.steps._id', '$stepStatus.stepId'] },
             },
           },
+          // Review fix: $push keeps no guaranteed order, so notes came back in a random
+          // order (flaky test). Sorting first lists the longest-standing blocker first.
+          { $sort: { 'stepStatus.blockedAt': 1, _id: 1 } },
           // Group repeated blocked instances by the step within its plan.
           {
             $group: {

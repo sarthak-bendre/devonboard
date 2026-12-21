@@ -1,0 +1,9 @@
+# Always use LF line endings in the working tree, on every OS.
+# Without this, Git on Windows (core.autocrlf=true) checks files out with CRLF and
+# Prettier (endOfLine: "lf") reports every file as badly formatted.
+* text=auto eol=lf
+
+# Binary files: never touch line endings.
+*.png binary
+*.jpg binary
+*.ico binary

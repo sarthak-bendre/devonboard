@@ -12,6 +12,17 @@ describe('App foundation', () => {
     expect(res.body.data).toHaveProperty('database');
   });
 
+  it('GET / describes the API and points to the client', async () => {
+    const res = await request(app).get('/');
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({
+      name: 'DevOnboard API',
+      health: '/api/health',
+      client: 'http://localhost:5173',
+    });
+  });
+
   it('unknown route returns a JSON 404 in the standard error format', async () => {
     const res = await request(app).get('/api/does-not-exist');
 

@@ -32,7 +32,18 @@ if (env.NODE_ENV !== 'test') {
   app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 }
 
-// 5. All API routes live under /api.
+// 5. All API routes live under /api. The root URL just says what this server is,
+//    so opening http://localhost:5000 in a browser is not a confusing 404.
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    data: {
+      name: 'DevOnboard API',
+      health: '/api/health',
+      client: env.CLIENT_URL,
+    },
+  });
+});
 app.use('/api', routes);
 
 // 6. No route matched → 404.

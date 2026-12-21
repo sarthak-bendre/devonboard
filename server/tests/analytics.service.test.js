@@ -120,7 +120,9 @@ describe('getProjectAnalytics', () => {
         title: 'First step',
         planTitle: 'Backend onboarding',
         blockedCount: 2,
-        notes: ['Need credentials', 'Tool unavailable'],
+        // Review fix: both blockers have the same blockedAt, so their order is not
+        // defined; the test must not depend on it (it failed ~1 run in 6).
+        notes: expect.arrayContaining(['Need credentials', 'Tool unavailable']),
       },
       {
         stepId: thirdStep._id,
