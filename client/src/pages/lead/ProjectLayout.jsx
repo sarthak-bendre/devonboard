@@ -1,10 +1,11 @@
 // Wrapper for every page of one project: loads the project once, shows its name and the
 // tabs, and passes { project, reloadProject } to the tab pages via <Outlet context>.
-import { useCallback } from 'react';
+import { Suspense, useCallback } from 'react';
 import { Link, NavLink, Outlet, useParams } from 'react-router';
 import { projectsApi } from '../../api/projects.api';
 import { useAsync } from '../../hooks/useAsync';
 import LoadState from '../../components/LoadState';
+import { PageSpinner } from '../../components/Spinner';
 
 const TABS = [
   { to: '', label: 'Dashboard', end: true },
@@ -50,7 +51,9 @@ export default function ProjectLayout() {
           </nav>
 
           <div className="mt-6">
-            <Outlet context={{ project, reloadProject: state.reload }} />
+            <Suspense fallback={<PageSpinner label="Loading…" />}>
+              <Outlet context={{ project, reloadProject: state.reload }} />
+            </Suspense>
           </div>
         </div>
       )}

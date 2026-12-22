@@ -1,9 +1,11 @@
 // The shell around every logged-in page: top bar with navigation and the user menu.
+import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { useAuth } from '../hooks/useAuth';
 import { NAV_BY_ROLE, ROLE_LABEL } from '../utils/roles';
 import Logo from '../components/Logo';
 import Button from '../components/Button';
+import { PageSpinner } from '../components/Spinner';
 
 const navLinkClass = ({ isActive }) =>
   `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
@@ -42,7 +44,9 @@ export default function AppLayout() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <Outlet />
+        <Suspense fallback={<PageSpinner label="Loading page…" />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

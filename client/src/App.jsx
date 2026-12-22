@@ -3,6 +3,7 @@
 // GuestRoute     → only for logged-out users (login, register)
 // ProtectedRoute → must be logged in
 // RoleRoute      → must have the given role (the API enforces this too)
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import GuestRoute from './routes/GuestRoute';
 import ProtectedRoute from './routes/ProtectedRoute';
@@ -11,19 +12,23 @@ import HomeRedirect from './routes/HomeRedirect';
 import AppLayout from './layouts/AppLayout';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
-import ProjectsPage from './pages/lead/ProjectsPage';
-import ProjectLayout from './pages/lead/ProjectLayout';
-import DashboardTab from './pages/lead/DashboardTab';
-import DocsTab from './pages/lead/DocsTab';
-import DocEditorPage from './pages/lead/DocEditorPage';
-import PlansTab from './pages/lead/PlansTab';
-import PlanEditorPage from './pages/lead/PlanEditorPage';
-import SettingsTab from './pages/lead/SettingsTab';
-import MyOnboardingPage from './pages/dev/MyOnboardingPage';
-import AssignmentPage from './pages/dev/AssignmentPage';
-import DocReaderPage from './pages/dev/DocReaderPage';
-import AskPage from './pages/dev/AskPage';
 import NotFoundPage from './pages/NotFoundPage';
+
+// Pages behind login are loaded only when first opened (code splitting): the login page
+// does not download the markdown renderer, the plan editor, etc. The <Suspense> fallback
+// for these is in AppLayout and ProjectLayout, so the header and tabs stay visible.
+const ProjectsPage = lazy(() => import('./pages/lead/ProjectsPage'));
+const ProjectLayout = lazy(() => import('./pages/lead/ProjectLayout'));
+const DashboardTab = lazy(() => import('./pages/lead/DashboardTab'));
+const DocsTab = lazy(() => import('./pages/lead/DocsTab'));
+const DocEditorPage = lazy(() => import('./pages/lead/DocEditorPage'));
+const PlansTab = lazy(() => import('./pages/lead/PlansTab'));
+const PlanEditorPage = lazy(() => import('./pages/lead/PlanEditorPage'));
+const SettingsTab = lazy(() => import('./pages/lead/SettingsTab'));
+const MyOnboardingPage = lazy(() => import('./pages/dev/MyOnboardingPage'));
+const AssignmentPage = lazy(() => import('./pages/dev/AssignmentPage'));
+const DocReaderPage = lazy(() => import('./pages/dev/DocReaderPage'));
+const AskPage = lazy(() => import('./pages/dev/AskPage'));
 
 export default function App() {
   return (
