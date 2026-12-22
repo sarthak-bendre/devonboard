@@ -215,6 +215,24 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 | `npm run preview` | Serve the production build    |
 | `npm run lint`    | ESLint                        |
 
+### Deployment
+
+The API runs on [Render](https://render.com) and the web app on [Vercel](https://vercel.com),
+both on free plans, with MongoDB Atlas as the database.
+
+- **API:** [`render.yaml`](render.yaml) is a Render Blueprint. It installs the server
+  without dev dependencies and checks `/api/health`. Render generates `JWT_SECRET`; the other
+  secrets are entered in Render, never committed.
+- **Web app:** Vercel builds `client/` with `VITE_API_URL` pointing at the API.
+  [`client/vercel.json`](client/vercel.json) sends every path to `index.html`, so links such
+  as `/dev/ask` work when opened directly.
+- **CORS:** the API only accepts requests from `CLIENT_URL`, the Vercel address.
+- **Atlas:** Render's free plan has no fixed outgoing IP address, so Atlas must allow
+  `0.0.0.0/0`. The database is still protected by its username and password.
+
+On the free plan the API sleeps after about 15 minutes without requests. The first request
+after that takes 30–60 seconds.
+
 ---
 
 ## Environment variables

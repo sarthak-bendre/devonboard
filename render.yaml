@@ -1,0 +1,26 @@
+# Render Blueprint for the API (Render → New → Blueprint → pick this repository).
+# Secrets are marked sync: false: Render asks for their values when the Blueprint is
+# created, and they are never stored in this repository.
+services:
+  - type: web
+    name: devonboard-api
+    runtime: node
+    plan: free # sleeps after ~15 min without requests; the next request wakes it (~30-60 s)
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true # redeploy on every push to main
+    envVars:
+      - key: NODE_ENV
+        value: production # also enables "trust proxy" so rate limits see the real client IP
+      - key: JWT_SECRET
+        generateValue: true # Render creates a long random secret
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false # the Vercel URL, e.g. https://devonboard.vercel.app (no trailing slash)
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
