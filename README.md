@@ -217,8 +217,8 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 ### Deployment
 
-The API runs on [Render](https://render.com) and the web app on [Vercel](https://vercel.com),
-both on free plans, with MongoDB Atlas as the database.
+The repository is ready to deploy the API on [Render](https://render.com) and the web app on
+[Vercel](https://vercel.com), both on free plans, with MongoDB Atlas as the database.
 
 - **API:** [`render.yaml`](render.yaml) is a Render Blueprint. It installs the server
   without dev dependencies and checks `/api/health`. Render generates `JWT_SECRET`; the other
