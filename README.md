@@ -12,8 +12,38 @@ Built by Sarthak Bendre for the Frigga Cloud Software Developer Intern assessmen
 
 ---
 
+## Demo
+
+![DevOnboard demo: lead dashboard, docs, plan editor, a developer completing and blocking steps, Ask the docs](docs/demo/devonboard-demo.gif)
+
+▶ **[Watch the full 3-minute demo with captions (MP4)](docs/demo/devonboard-demo.mp4)**. The
+preview above plays it at 4× speed.
+
+What the demo shows:
+
+1. A developer opens an invite link; the code decides their role and project.
+2. The lead's dashboard: progress, completion time, blockers, bottlenecks and recent
+   questions. The lead resolves Neha's blocker.
+3. Doc search and the Markdown editor with live preview.
+4. The plan editor rejecting a circular dependency.
+5. Neha completes a step, which unlocks the next one. She then reports a blocker on it.
+6. "Ask the docs", with the doc sections it used, and an honest "no matching docs".
+7. The lead's dashboard updated with Neha's progress, blocker and questions.
+
+The demo was recorded with Playwright against the seed data. No Gemini key was set, so "Ask
+the docs" shows the built-in fallback (the matching sections) instead of an AI answer.
+
+| Lead dashboard                                         | Plan editor: cycle detected                        |
+| ------------------------------------------------------ | -------------------------------------------------- |
+| ![Lead dashboard](docs/screenshots/lead-dashboard.png) | ![Plan editor](docs/screenshots/plan-editor.png)   |
+| **Developer's plan**                                   | **Ask the docs**                                   |
+| ![Developer plan](docs/screenshots/developer-plan.png) | ![Ask the docs](docs/screenshots/ask-the-docs.png) |
+
+---
+
 ## Contents
 
+- [Demo](#demo)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
@@ -221,7 +251,7 @@ After `npm run seed` (password for all: `Password123!`):
 | `neha@demo.devonboard.dev`, `sneha@demo.devonboard.dev`  | Developer | In progress, blocked on "Run the backend locally"        |
 | `rahul@demo.devonboard.dev`                              | Developer | 17%, blocked on "Clone the repo and configure .env"      |
 
-The lead's dashboard then shows 63.4% average progress, 51 h average completion time, 3 open
+The lead's dashboard then shows 63.4% average progress, 2.1 days (51 h) average completion time, 3 open
 blockers and 2 developers finished. "Run the backend locally" is the top bottleneck.
 
 ---
