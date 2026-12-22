@@ -20,6 +20,9 @@ import PlansTab from './pages/lead/PlansTab';
 import PlanEditorPage from './pages/lead/PlanEditorPage';
 import SettingsTab from './pages/lead/SettingsTab';
 import MyOnboardingPage from './pages/dev/MyOnboardingPage';
+import AssignmentPage from './pages/dev/AssignmentPage';
+import DocReaderPage from './pages/dev/DocReaderPage';
+import AskPage from './pages/dev/AskPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -51,6 +54,9 @@ export default function App() {
 
           <Route element={<RoleRoute roles={['developer']} />}>
             <Route path="/dev/onboarding" element={<MyOnboardingPage />} />
+            <Route path="/dev/assignments/:assignmentId" element={<AssignmentPage />} />
+            <Route path="/dev/docs/:docId" element={<DocReaderPage />} />
+            <Route path="/dev/ask" element={<AskPage />} />
           </Route>
         </Route>
       </Route>
