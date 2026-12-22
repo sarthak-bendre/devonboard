@@ -3,15 +3,20 @@ const express = require('express');
 const asyncHandler = require('../utils/asyncHandler');
 const validate = require('../middleware/validate');
 const authenticate = require('../middleware/auth');
-const { loginLimiter } = require('../middleware/rateLimiters');
+const { loginLimiter, registerLimiter } = require('../middleware/rateLimiters');
 const { registerSchema, loginSchema } = require('../validators/auth.validator');
 const authController = require('../controllers/auth.controller');
 
 const router = express.Router();
 
-router.post('/register', validate({ body: registerSchema }), asyncHandler(authController.register));
+// Rate limits run before validation, so even malformed attempts count toward the limit.
+router.post(
+  '/register',
+  registerLimiter,
+  validate({ body: registerSchema }),
+  asyncHandler(authController.register)
+);
 
-// Rate limit runs before validation, so even malformed attempts count toward the limit.
 router.post(
   '/login',
   loginLimiter,

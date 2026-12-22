@@ -54,6 +54,21 @@ const toSource = (section, index) => ({
   body: section.body,
 });
 
+/**
+ * Which sources the answer really cites: the numbers in "[n]" that match a source we sent.
+ * Numbers that do not exist (e.g. [7] with 4 sources) are ignored. An AI answer that cites
+ * nothing is not visibly grounded in the docs (e.g. a doc tricked the model with injected
+ * instructions, or it answered from general knowledge), so the UI warns about it.
+ */
+function findCitations(answer, sourceCount) {
+  const refs = new Set();
+  for (const match of answer.matchAll(/\[(\d{1,2})\]/g)) {
+    const ref = Number(match[1]);
+    if (ref >= 1 && ref <= sourceCount) refs.add(ref);
+  }
+  return [...refs].sort((a, b) => a - b);
+}
+
 async function askDocs(user, projectId, question) {
   await getAccessibleProject(user, projectId);
 
@@ -81,6 +96,7 @@ async function askDocs(user, projectId, question) {
   }
 
   const aiUsed = answer !== null;
+  const citations = aiUsed ? findCitations(answer, sources.length) : [];
 
   await QaLog.create({
     user: user._id,
@@ -101,10 +117,11 @@ async function askDocs(user, projectId, question) {
     question,
     answer,
     aiUsed,
+    citations,
     fallbackReason,
     message: fallbackReason === FALLBACK.NO_MATCHING_DOCS ? 'No matching docs found' : null,
     sources,
   };
 }
 
-module.exports = { askDocs, buildPrompt, SYSTEM_INSTRUCTION, FALLBACK };
+module.exports = { askDocs, buildPrompt, findCitations, SYSTEM_INSTRUCTION, FALLBACK };

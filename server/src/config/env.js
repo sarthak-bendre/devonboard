@@ -23,6 +23,9 @@ const envSchema = z
     GEMINI_API_KEY: optionalString,
     GEMINI_MODEL: optionalString,
     AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
+    // Abuse limits per IP address (see middleware/rateLimiters.js). Tests raise them.
+    REGISTER_LIMIT_PER_HOUR: z.coerce.number().int().positive().default(10),
+    ASK_IP_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(30),
   })
   // A key without a model would fail on every question, so catch it at startup.
   .refine((env) => !env.GEMINI_API_KEY || env.GEMINI_MODEL, {

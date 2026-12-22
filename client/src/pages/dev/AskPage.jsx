@@ -69,6 +69,14 @@ function AnswerCard({ result }) {
 
       {result.aiUsed ? (
         <>
+          {result.citations.length === 0 && (
+            // The server found no valid [n] citation: the answer may not come from the docs
+            // (general knowledge, or a doc with injected instructions). Say so clearly.
+            <Alert tone="warning" title="This answer does not cite your docs">
+              It may not be based on your team’s documentation. Don’t run commands from it without
+              checking the sources below or asking your team lead.
+            </Alert>
+          )}
           <MarkdownView>{result.answer}</MarkdownView>
           <p className="text-xs text-slate-500">
             AI-generated from your team’s docs. Check the sources below before running commands.
